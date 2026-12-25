@@ -284,3 +284,13 @@
 
 
 
+
+@media (prefers-reduced-motion: reduce) {
+    .container::before {
+        animation: none;
+    }
+
+    .item {
+        transition: none;
+    }
+}
