@@ -39,34 +39,25 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }
 
-    // Clear any existing timer
-    if(timer) clearInterval(timer)
-    
-    // Set up auto-rotation
-    timer = setInterval(() => {
-        update(1)
-    }, 5000);
+    const movimentoReduzido = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-    // Add event listeners
-    if(prevButton) {
-        prevButton.addEventListener('click', () => {
-            clearInterval(timer)
-            update(-1)
-            timer = setInterval(() => {
-                update(1)
-            }, 5000);
-        })
+    function refreshTimer() {
+        clearInterval(timer);
+        if (!movimentoReduzido.matches && total > 1) {
+            timer = setInterval(() => update(1), 5000);
+        }
     }
 
-    if(nextButton) {
-        nextButton.addEventListener('click', () => {
-            clearInterval(timer)
-            update(1)
-            timer = setInterval(() => {
-                update(1)
-            }, 5000);
-        })
-    }
+    prevButton?.addEventListener('click', () => {
+        update(-1);
+        refreshTimer();
+    });
+    nextButton?.addEventListener('click', () => {
+        update(1);
+        refreshTimer();
+    });
+    movimentoReduzido.addEventListener('change', refreshTimer);
+    refreshTimer();
 
     // Initialize the carousel
     update(0)
